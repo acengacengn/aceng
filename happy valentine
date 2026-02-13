@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* CARD */
+.card{
+    background:#fff;
+    width:320px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    position:relative;
+    z-index:3;
+}
+
+.card h1{
+    color:#ff4d6d;
+}
+
+.card p{
+    color:#666;
+    font-size:14px;
+    margin:8px 0 15px;
+}
+
+.letter{
+    background:#ffe5ec;
+    padding:15px;
+    border-radius:15px;
+    font-size:14px;
+}
+
+/* CLAW */
+.claw-container{
+    position:absolute;
+    top:-150px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:drop 3s ease-in-out forwards;
+    z-index:5;
+}
+
+.string{
+    width:4px;
+    height:120px;
+    background:#999;
+    margin:0 auto;
+}
+
+.claw{
+    font-size:40px;
+}
+
+@keyframes drop{
+    0%{ top:-150px; }
+    60%{ top:120px; }
+    100%{ top:-150px; }
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    font-size:18px;
+    color:#ff4d6d;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- CLAW -->
+<div class="claw-container">
+    <div class="string"></div>
+    <div class="claw">🕹️🧸</div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+    <h1>💌 Happy Valentine</h1>
+    <p>Ada surat spesial buat kamu ✨</p>
+    <div class="letter">
+        Aku cuma mau bilang…  
+        kamu itu manis, berharga,  
+        dan bikin hari jadi lebih indah 💕🌹
+    </div>
+</div>
+
+<script>
+function heart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,300);
+</script>
+
+</body>
+</html>
